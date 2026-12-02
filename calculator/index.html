@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>割引計算ツール</title>
+
+    <style>
+        html {
+            background-color: #FAF8F6;
+        }
+
+        .calculator {
+            border: 5px solid white;
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px;
+            border: 1px solid #956C70;
+            border-radius: 10px;
+            background-color: #E6DCD7;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #956C70;
+            cursor: pointer;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        #result {
+            font-size: 28px;
+            font-weight: bold;
+            color: #956C70;
+        }
+
+        #compare {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <h1>割引計算ツール</h1>
+
+        <label for="price">元の価格（円）</label>
+        <input id="price" type="number" min="0" max="1000000">
+
+        <label for="percentage">割引率（％）</label>
+        <input id="percentage" type="number" min="0" max="100">
+
+        <button id="calculate">計算</button>
+
+        <p>割引後の価格：<span id="result">0</span> 円</p>
+        <p>お得になった金額：<span id="compare">0</span> 円</p>
+    </div>
+
+    <script>
+        const price = document.querySelector('#price');
+        const percentage = document.querySelector('#percentage');
+        const button = document.querySelector('#calculate');
+        const result = document.querySelector('#result');
+        const compare = document.querySelector('#compare');
+
+        const calculate = () => {
+
+            if (price.value === "") {
+                alert("価格を入力してください");
+                return;
+            }
+
+            if (percentage.value === "") {
+                alert("割引率を入力してください");
+                return;
+            }
+
+            const originalPrice = Number(price.value);
+            const discountRate = Number(percentage.value);
+
+            if (originalPrice < 0) {
+                alert("価格は0円以上で入力してください");
+                return;
+            }
+
+            if (discountRate < 0 || discountRate > 100) {
+                alert("割引率は0〜100％で入力してください");
+                return;
+            }
+
+            const discountAmount = originalPrice * discountRate / 100;
+            const finalPrice = originalPrice - discountAmount;
+
+            result.textContent = finalPrice;
+            compare.textContent = discountAmount;
+        };
+
+        button.addEventListener('click', calculate);
+    </script>
+
+</body>
+</html>

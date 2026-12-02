@@ -1,0 +1,586 @@
+/* Google Fontsの読み込み */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+
+/* サイト全体の基本設定 */
+
+/* 枠線や余白を要素の幅・高さに含める */
+* {
+    box-sizing: border-box;
+}
+
+/* ページ内リンクをなめらかに移動させる */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 背景色・文字色・フォント・行間 */
+body {
+    margin: 0;
+    background-color: #FAF8F6;
+    color: #393532;
+    font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+    line-height: 1.9;
+}
+
+/* リンクの文字色と下線 */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 見出しと本文の上側の余白をなくす */
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+
+/* 共通の文字サイズ・装飾 */
+
+/* メインタイトル */
+h1 {
+    font-size: clamp(42px, 5.2vw, 78px);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    margin: 28px 0;
+}
+
+/* 各セクションの見出し */
+h2 {
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    margin: 20px 0 35px;
+}
+
+/* 小見出し */
+h3 {
+    font-size: 20px;
+}
+
+/* 本文 */
+p {
+    font-size: 15px;
+}
+
+/* ピンク色の文字 */
+.accent {
+    color: #956C70;
+}
+
+/* セクション番号と英語の見出し */
+.section-number {
+    color: #956C70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* 補足説明 */
+.note {
+    color: #746C68;
+    font-size: 12px;
+    margin-top: 16px;
+}
+
+
+/* ヘッダー */
+
+/* 高さ・余白・横並び・境界線 */
+header {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E6DCD7;
+}
+
+/* Portfolioのロゴ */
+header p {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+/* ロゴのドット */
+header .accent {
+    color: #B88F91;
+}
+
+/* ナビゲーションの横並び */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+/* ナビゲーションの文字 */
+nav a {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* マウスを乗せたときの文字色 */
+nav a:hover {
+    color: #956C70;
+}
+
+
+/* TOP */
+
+/* 背景色・高さ・余白・左右の配置 */
+.top {
+    background-color: #FAF8F6;
+    min-height: calc(100vh - 82px);
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* 左側の文章を装飾より手前に表示 */
+.top-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* 紹介文 */
+.top-description {
+    color: #746C68;
+    font-size: 15px;
+    line-height: 2.4;
+}
+
+/* Discover my storyのボタン */
+.top a {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 13px 26px;
+    border: 1px solid #B88F91;
+    border-radius: 40px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+/* ボタンにマウスを乗せたとき */
+.top a:hover {
+    background-color: #B88F91;
+    color: white;
+}
+
+
+/* TOPの円形装飾 */
+
+/* 円を配置する基準となる領域 */
+.top-decoration {
+    position: relative;
+    width: 330px;
+    height: 330px;
+    flex-shrink: 0;
+}
+
+/* 大きい円 */
+.circle-one {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background-color: #E7D2D0;
+    border-radius: 50%;
+    top: 10px;
+    left: 20px;
+}
+
+/* 小さい円 */
+.circle-two {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    background-color: #D7B9B5;
+    border-radius: 50%;
+    opacity: 0.7;
+    top: 115px;
+    left: 145px;
+}
+
+/* 円の上に重ねる文字 */
+.decoration-text {
+    position: absolute;
+    top: 145px;
+    left: 50px;
+    font-size: 26px;
+    font-style: italic;
+    color: white;
+    transform: rotate(-12deg);
+    white-space: nowrap;
+}
+
+
+/* 各セクションの共通設定 */
+
+/* 基本的に1画面分の高さにして上下中央に配置 */
+.about, .experience, .skills, .works {
+    min-height: 100vh;
+    padding: 110px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* 01 / ABOUT ME */
+
+/* 背景色 */
+.about {
+    background-color: #FAF8F6;
+}
+
+/* 本文を右側に配置 */
+.about-text {
+    max-width: 800px;
+    margin-left: auto;
+    font-size: 15px;
+    line-height: 2.5;
+}
+
+
+/* 02 / EXPERIENCE */
+
+/* 背景色 */
+.experience {
+    background-color: #F2EBE8;
+}
+
+/* 職歴ごとの横幅・配置・区切り線 */
+.experience-item {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30px 0;
+    border-top: 1px solid #D7CBC6;
+}
+
+/* 職歴のタイトル */
+.experience-item h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+/* 職歴の説明文 */
+.experience-item p {
+    color: #746C68;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* 勤務期間 */
+.experience-item .period {
+    color: #956C70;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+
+/* 03 / SKILLS & QUALIFICATIONS */
+
+/* 背景色 */
+.skills {
+    background-color: #FAF8F6;
+}
+
+/* Learning SkillsとQualificationsの見出し */
+.skills h3 {
+    font-size: 18px;
+    margin-top: 30px;
+    margin-bottom: 22px;
+}
+
+/* スキルを横並びにする */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* スキルを丸い枠で囲む */
+.skill-tags span {
+    border: 1px solid #E6DCD7;
+    padding: 7px 17px;
+    border-radius: 30px;
+    background-color: white;
+    font-size: 13px;
+}
+
+/* 資格一覧の最大横幅 */
+.qualification-list {
+    max-width: 800px;
+}
+
+/* 取得年月と資格名を横並びにする */
+.qualification-list div {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 16px 0;
+    border-bottom: 1px solid #E6DCD7;
+}
+
+/* 資格の取得年月 */
+.qualification-list span {
+    color: #956C70;
+    font-size: 13px;
+    min-width: 85px;
+}
+
+/* 資格名 */
+.qualification-list p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* 04 / WORKS */
+
+/* 背景色 */
+.works {
+    background-color: #F2EBE8;
+}
+
+/* 制作物のカードを左右2列にする */
+.work-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* カード左側のイメージ */
+.work-visual {
+    min-height: 350px;
+    background-color: #DDE8E2;
+    color: #42675C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* アプリのアイコン */
+.work-icon {
+    font-size: 50px;
+}
+
+/* アプリ名 */
+.work-visual strong {
+    font-size: 35px;
+    letter-spacing: 4px;
+}
+
+/* アプリの補足説明 */
+.work-visual span:last-child {
+    font-size: 13px;
+}
+
+/* カード右側の説明欄 */
+.work-details {
+    padding: 45px;
+}
+
+/* IN PROGRESSの文字 */
+.work-details .work-status {
+    color: #956C70;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* アプリ名の見出し */
+.work-details h3 {
+    font-size: 26px;
+}
+
+/* アプリの説明文 */
+.work-details p {
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* 使用技術のタグ一覧 */
+.work-details .skill-tags {
+    margin-top: 25px;
+}
+
+/* 使用技術のタグを少し小さくする */
+.work-details .skill-tags span {
+    font-size: 11px;
+    padding: 5px 12px;
+}
+
+
+/* 05 / VISION */
+
+/* 高さ・余白・中央配置 */
+.vision {
+    background-color: #FAF8F6;
+    min-height: calc(100vh - 70px);
+    padding: 130px 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* 最後のメッセージ */
+.vision p:last-child {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #746C68;
+    font-size: 15px;
+    line-height: 2.5;
+}
+
+
+/* フッター */
+
+/* 高さ・余白・横並び・境界線 */
+footer {
+    height: 70px;
+    padding: 0 7%;
+    border-top: 1px solid #E6DCD7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #746C68;
+}
+
+/* コピーライト */
+footer p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* リンクにマウスを乗せたとき */
+footer a:hover {
+    color: #956C70;
+}
+
+
+/* スマートフォン対応 */
+
+/* 画面幅が768px以下の場合に適用 */
+@media (max-width: 768px) {
+
+    /* ヘッダーを縦並びにする */
+    header {
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* ナビゲーションの余白を小さくする */
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    /* TOPの余白を調整 */
+    .top {
+        min-height: calc(100svh - 110px);
+        padding: 70px 7%;
+    }
+
+    /* 円の装飾を非表示にする */
+    .top-decoration {
+        display: none;
+    }
+
+    /* メインタイトルを小さくする */
+    h1 {
+        font-size: 42px;
+    }
+
+    /* セクションの高さを内容に合わせる */
+    .about, .experience, .skills, .works {
+        min-height: auto;
+        padding: 90px 7%;
+    }
+
+    /* 制作物カードを縦並びにする */
+    .work-card {
+        grid-template-columns: 1fr;
+    }
+
+    /* カードのイメージの高さを調整 */
+    .work-visual {
+        min-height: 240px;
+    }
+
+    /* カードの説明欄の余白を調整 */
+    .work-details {
+        padding: 30px;
+    }
+
+    /* VISIONの高さと余白を調整 */
+    .vision {
+        min-height: 75svh;
+        padding: 90px 7%;
+    }
+}
+
+/* スクロールアニメーション */
+
+/* 表示される前の状態 */
+.fade-in {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* 表示された後の状態 */
+.fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* アニメーションを控える端末設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* デモボタン */
+.work-link {
+    display: inline-block;
+    width: fit-content;
+    align-self: flex-start;
+    margin-top: 24px;
+    padding: 13px 26px;
+    border: 1px solid #B88F91;
+    border-radius: 40px;
+    background-color: transparent;
+    color: #393532;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+/* マウスを乗せたときだけピンクにする */
+.work-link:hover {
+    background-color: #B88F91;
+    color: white;
+}
