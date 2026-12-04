@@ -98,9 +98,11 @@
             const originalPrice = Number(price.value);
             const discountRate = Number(percentage.value);
 
-            if (originalPrice < 0) {
-                alert("価格は0円以上で入力してください");
-                return;
+            if (!Number.isFinite(originalPrice) ||
+                originalPrice < 0 ||
+                originalPrice > 1000000) {
+            alert("価格は0〜100万円で入力してください");
+            return;
             }
 
             if (discountRate < 0 || discountRate > 100) {
